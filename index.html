@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ítalo José | Engenheiro de Software Backend &amp; Full-Stack</title>
+  <meta name="description" content="Engenheiro de software backend e full-stack com mais de 6 anos de experiência em arquiteturas serverless, pipelines de dados e sistemas de alta concorrência com Python, Node.js, TypeScript e AWS.">
+  <meta name="theme-color" content="#282C33">
+  <meta property="og:title" content="Ítalo José | Engenheiro de Software Backend & Full-Stack">
+  <meta property="og:description" content="Arquiteturas serverless, pipelines de dados e sistemas de alta concorrência com Python, Node.js, TypeScript e AWS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://italojosedev.github.io/italojosedev/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fira-code-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="is-loading">
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- Barra lateral de redes (desktop) -->
+  <aside class="side-media" aria-label="Redes">
+    <span class="side-media__line"></span>
+    <a href="https://github.com/italojosedev" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+    <a href="https://linkedin.com/in/italojnp" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+    <a class="js-email-link" href="#contatos" aria-label="E-mail" hidden><svg><use href="#i-mail"/></svg></a>
+  </aside>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#inicio" aria-label="Ítalo José, início">
+        <svg class="logo__mark" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span>Ítalo José</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a class="nav__link is-active" href="#inicio"><i>#</i><span data-i18n="nav.home">início</span></a>
+        <a class="nav__link" href="#projetos"><i>#</i><span data-i18n="nav.works">projetos</span></a>
+        <a class="nav__link" href="#sobre"><i>#</i><span data-i18n="nav.about">sobre-mim</span></a>
+        <a class="nav__link" href="#contatos"><i>#</i><span data-i18n="nav.contacts">contatos</span></a>
+        <div class="lang">
+          <button class="lang__btn" aria-haspopup="true" aria-expanded="false"><span class="lang__current">PT</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+          <ul class="lang__menu" role="menu">
+            <li><button role="menuitem" data-lang="pt">PT</button></li>
+            <li><button role="menuitem" data-lang="en">EN</button></li>
+          </ul>
+        </div>
+      </nav>
+      <button class="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav">
+      <a href="#inicio"><i>#</i><span data-i18n="nav.home">início</span></a>
+      <a href="#projetos"><i>#</i><span data-i18n="nav.works">projetos</span></a>
+      <a href="#sobre"><i>#</i><span data-i18n="nav.about">sobre-mim</span></a>
+      <a href="#contatos"><i>#</i><span data-i18n="nav.contacts">contatos</span></a>
+      <div class="mobile-menu__lang"><button data-lang="pt">PT</button><button data-lang="en">EN</button></div>
+    </nav>
+    <div class="mobile-menu__media">
+      <a href="https://github.com/italojosedev" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+      <a href="https://linkedin.com/in/italojnp" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container" id="inicio">
+      <div class="hero__text">
+        <h1 class="hero__title js-type" data-i18n-html="hero.title">Ítalo é engenheiro de software <em>backend</em> e <em>full-stack</em></h1>
+        <p class="hero__lead reveal-load" data-i18n="hero.lead">Projeto e escalo arquiteturas serverless, pipelines de dados e sistemas de alta concorrência com Python, Node.js, TypeScript e AWS.</p>
+        <div class="hero__actions reveal-load">
+          <a class="btn btn--primary" href="#contatos" data-i18n="hero.cta">Vamos conversar!!</a>
+          <a class="btn" href="#projetos" data-i18n="hero.cta2">Ver projetos</a>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <svg class="arch" viewBox="0 0 440 400">
+          <!-- quadrados decorativos (do template) -->
+          <g class="arch__deco" data-depth="12">
+            <rect x="8" y="70" width="80" height="80"/>
+            <rect x="40" y="102" width="80" height="48"/>
+            <rect x="70" y="40" width="64" height="64"/>
+          </g>
+          <!-- ligações -->
+          <g class="arch__wires">
+            <path id="w1" d="M118 196 H170"/>
+            <path id="w2" d="M262 196 H300 V108 H330"/>
+            <path id="w3" d="M262 196 H330"/>
+            <path id="w4" d="M262 196 H300 V284 H330"/>
+            <path id="w5" d="M216 226 V300"/>
+            <path id="w6" d="M372 132 V172"/>
+            <path id="w7" d="M372 308 V340 H262"/>
+          </g>
+          <!-- nós -->
+          <g class="arch__nodes">
+            <g class="node" style="--d:0"><rect x="22" y="176" width="96" height="40"/><text x="70" y="201">client</text></g>
+            <g class="node node--hot" style="--d:1"><rect x="170" y="166" width="92" height="60"/><text x="216" y="192">api</text><text class="sub" x="216" y="210">gateway</text></g>
+            <g class="node" style="--d:2"><rect x="330" y="86" width="84" height="44"/><text x="372" y="113">λ auth</text></g>
+            <g class="node" style="--d:3"><rect x="330" y="174" width="84" height="44"/><text x="372" y="201">λ core</text></g>
+            <g class="node" style="--d:4"><rect x="330" y="262" width="84" height="44"/><text x="372" y="289">λ jobs</text></g>
+            <g class="node" style="--d:5"><rect x="170" y="300" width="92" height="44"/><text x="216" y="327">postgres</text></g>
+            <g class="node" style="--d:6"><rect x="22" y="300" width="96" height="44"/><text x="70" y="327">redis</text></g>
+            <path class="arch__wire-extra" d="M170 322 H118"/>
+          </g>
+          <!-- pacotes de dados -->
+          <g class="arch__packets">
+            <rect class="pk" width="7" height="7" x="-3.5" y="-3.5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.6s"><mpath href="#w1"/></animateMotion></rect>
+            <rect class="pk" width="7" height="7" x="-3.5" y="-3.5"><animateMotion dur="2.8s" repeatCount="indefinite" begin="2.2s"><mpath href="#w2"/></animateMotion></rect>
+            <rect class="pk" width="7" height="7" x="-3.5" y="-3.5"><animateMotion dur="1.9s" repeatCount="indefinite" begin="2.5s"><mpath href="#w3"/></animateMotion></rect>
+            <rect class="pk" width="7" height="7" x="-3.5" y="-3.5"><animateMotion dur="3.1s" repeatCount="indefinite" begin="2.9s"><mpath href="#w4"/></animateMotion></rect>
+            <rect class="pk pk--alt" width="7" height="7" x="-3.5" y="-3.5"><animateMotion dur="2.2s" repeatCount="indefinite" begin="3.2s"><mpath href="#w5"/></animateMotion></rect>
+            <rect class="pk pk--alt" width="7" height="7" x="-3.5" y="-3.5"><animateMotion dur="2.6s" repeatCount="indefinite" begin="3.6s"><mpath href="#w7"/></animateMotion></rect>
+          </g>
+          <!-- grade de pontos -->
+          <g class="arch__dots" data-depth="-18" transform="translate(330 350)">
+            <use href="#dots-5x3" width="84" height="36"/>
+          </g>
+        </svg>
+        <p class="status reveal-load"><span class="status__dot"></span><span data-i18n-html="hero.status">Atualmente construindo a <b>Gamelo</b></span></p>
+      </div>
+    </section>
+
+    <!-- CITAÇÃO -->
+    <section class="quote container reveal">
+      <figure class="quote__box">
+        <blockquote>
+          <svg class="quote__mark quote__mark--open" viewBox="0 0 26 21" aria-hidden="true"><use href="#i-quote"/></svg>
+          <p data-i18n="quote.text">Primeiro faça funcionar, depois faça certo, depois faça rápido.</p>
+          <svg class="quote__mark quote__mark--close" viewBox="0 0 26 21" aria-hidden="true"><use href="#i-quote"/></svg>
+        </blockquote>
+        <figcaption>- Kent Beck</figcaption>
+      </figure>
+      <span class="deco-square deco-square--quote" aria-hidden="true"></span>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="section container" id="projetos">
+      <div class="section__head">
+        <h2 class="h2 reveal"><i>#</i><span data-i18n="projects.title">projetos</span></h2>
+        <span class="h2-line h2-line--long"></span>
+        <a class="link-more" href="https://github.com/italojosedev" target="_blank" rel="noopener"><span data-i18n="projects.all">Ver GitHub</span> <svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0"/></svg></a>
+      </div>
+      <span class="dots dots--side" aria-hidden="true"></span>
+
+      <div class="cards">
+        <!-- Gamelo -->
+        <article class="card reveal">
+          <div class="card__art art-live" aria-hidden="true">
+            <div class="art-live__screen">
+              <span class="art-live__badge">LIVE</span>
+              <div class="art-live__bars"><span style="--h:62%"></span><span style="--h:38%"></span></div>
+              <ul class="art-live__chat">
+                <li><b>@ana</b> !azul</li>
+                <li><b>@leo</b> enviou 🌹 x5</li>
+                <li><b>@bia</b> !vermelho</li>
+                <li><b>@caio</b> !azul</li>
+                <li><b>@rafa</b> enviou 🦁 x1</li>
+                <li><b>@duda</b> !iniciar</li>
+                <li aria-hidden="true"><b>@ana</b> !azul</li>
+                <li aria-hidden="true"><b>@leo</b> enviou 🌹 x5</li>
+                <li aria-hidden="true"><b>@bia</b> !vermelho</li>
+                <li aria-hidden="true"><b>@caio</b> !azul</li>
+                <li aria-hidden="true"><b>@rafa</b> enviou 🦁 x1</li>
+                <li aria-hidden="true"><b>@duda</b> !iniciar</li>
+              </ul>
+            </div>
+          </div>
+          <p class="card__tags">TypeScript Node.js <span class="nw" data-i18n="tag.realtime">Tempo-real</span> WebSocket</p>
+          <div class="card__body">
+            <h3>Gamelo</h3>
+            <p data-i18n="p.gamelo">Plataforma de jogos interativos para lives: o público joga pelo chat e pelos presentes no TikTok, Twitch, YouTube e Kick.</p>
+            <div class="card__actions"><span class="pill" data-i18n="p.building">Em construção</span></div>
+          </div>
+        </article>
+
+        <!-- SDK -->
+        <article class="card reveal">
+          <div class="card__art art-code" aria-hidden="true">
+<pre><code><span class="k">import</span> { createLive } <span class="k">from</span> <span class="s">'@gamelo/sdk'</span>;
+
+<span class="k">const</span> live = <span class="f">createLive</span>();
+
+live.<span class="f">onAction</span>(<span class="s">'pull'</span>, (a) =&gt;
+  <span class="f">puxar</span>(a.params.team, a.amount));
+
+<span class="k">await</span> live.<span class="f">start</span>();<span class="caret"></span></code></pre>
+          </div>
+          <p class="card__tags">TypeScript Vitest pnpm CLI</p>
+          <div class="card__body">
+            <h3>@gamelo/sdk</h3>
+            <p data-i18n="p.sdk">SDK open source e CLI para criar jogos de live: entrega comentários e presentes sem duplicados, resolve os combos do TikTok e controla rodada e cronômetro.</p>
+            <div class="card__actions"><a class="btn btn--primary btn--sm" href="https://github.com/italojosedev/gamelo-sdk" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M5 1L1 5l4 4M11 1l4 4-4 4M1 5h14"/></svg></a></div>
+          </div>
+        </article>
+
+        <!-- SlotKit -->
+        <article class="card reveal">
+          <div class="card__art art-slot" aria-hidden="true">
+            <div class="art-slot__machine">
+              <div class="reel"><div class="reel__strip"><span>7</span><span>◆</span><span>♣</span><span>★</span><span>7</span><span>◆</span></div></div>
+              <div class="reel"><div class="reel__strip"><span>★</span><span>7</span><span>◆</span><span>♣</span><span>★</span><span>7</span></div></div>
+              <div class="reel"><div class="reel__strip"><span>♣</span><span>★</span><span>7</span><span>◆</span><span>♣</span><span>★</span></div></div>
+            </div>
+            <p class="art-slot__rtp">RTP 96.00%</p>
+          </div>
+          <p class="card__tags">iGaming Slot-math Stake-Engine</p>
+          <div class="card__body">
+            <h3>SlotKit</h3>
+            <p data-i18n="p.slotkit">Sistema para criar jogos de slot compatíveis com o Stake Engine, da matemática de pagamentos à configuração do jogo.</p>
+            <div class="card__actions"><span class="pill" data-i18n="p.building">Em construção</span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Experiência / cases -->
+      <h3 class="h3 reveal"><i>#</i><span data-i18n="cases.title">onde-já-atuei</span></h3>
+      <div class="cases">
+        <article class="case reveal">
+          <p class="case__tags">Laravel Redis</p>
+          <h4 data-i18n="c1.t">Mystery Box no iGaming</h4>
+          <p data-i18n="c1.d">Módulos de loot box e recompensas com algoritmos de probabilidade, priorizando integridade de dados e performance.</p>
+        </article>
+        <article class="case reveal">
+          <p class="case__tags">Python AWS Serverless</p>
+          <h4 data-i18n="c2.t">Fintech e compliance</h4>
+          <p data-i18n="c2.d">Sistemas financeiros e automação de compliance: regra de negócio complexa virando fluxo testável.</p>
+        </article>
+        <article class="case reveal">
+          <p class="case__tags">Node.js TypeScript</p>
+          <h4 data-i18n="c3.t">Mercados de previsão</h4>
+          <p data-i18n="c3.d">Backends de alta concorrência preparados para picos de carga real.</p>
+        </article>
+        <article class="case reveal">
+          <p class="case__tags">AdonisJS TypeScript</p>
+          <h4 data-i18n="c4.t">Migração de legado</h4>
+          <p data-i18n="c4.d">Migração de Adonis v4 para v6 com Clean Architecture, sem parar o produto.</p>
+        </article>
+        <article class="case reveal">
+          <p class="case__tags">LLM n8n WhatsApp</p>
+          <h4 data-i18n="c5.t">Agentes de IA</h4>
+          <p data-i18n="c5.d">Agentes de atendimento via WhatsApp integrados às APIs do negócio.</p>
+        </article>
+        <article class="case reveal">
+          <p class="case__tags">Next.js Cloudflare</p>
+          <h4 data-i18n="c6.t">Performance web</h4>
+          <p data-i18n="c6.d">Front-ends em Next.js otimizados para Core Web Vitals (LCP) com cache na borda.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section container" id="skills">
+      <div class="section__head">
+        <h2 class="h2 reveal"><i>#</i><span data-i18n="skills.title">skills</span></h2>
+        <span class="h2-line h2-line--short"></span>
+      </div>
+      <div class="skills">
+        <div class="skills__art" aria-hidden="true">
+          <svg viewBox="0 0 350 290" data-depth="10">
+            <use href="#dots-5x5" x="26" y="30" width="64" height="64"/>
+            <rect class="sq" x="212" y="0" width="86" height="86"/>
+            <g class="sq-pair"><rect x="18" y="180" width="72" height="88"/><rect x="58" y="138" width="56" height="84"/></g>
+            <use href="#dots-5x5" x="170" y="140" width="64" height="64"/>
+            <rect class="sq sq--small" x="270" y="190" width="52" height="52"/>
+          </svg>
+        </div>
+        <div class="skills__grid">
+          <div class="skill reveal"><h4 data-i18n="sk.lang">Linguagens</h4><p>TypeScript Python PHP JavaScript SQL</p></div>
+          <div class="skill reveal"><h4>Backend</h4><p>Node.js Laravel AdonisJS Express GraphQL</p></div>
+          <div class="skill reveal"><h4>Cloud &amp; DevOps</h4><p>AWS Lambda Docker Cloudflare CI/CD Linux</p></div>
+          <div class="skill reveal"><h4 data-i18n="sk.data">Dados</h4><p>PostgreSQL Redis NoSQL <span data-i18n="sk.pipes">Pipelines</span></p></div>
+          <div class="skill reveal"><h4 data-i18n="sk.arch">Arquitetura</h4><p><span class="nw">Clean-Arch</span> DDD SOLID TDD <span class="nw">Event-driven</span></p></div>
+          <div class="skill reveal"><h4>Frontend</h4><p>Next.js React</p></div>
+          <div class="skill reveal"><h4 data-i18n="sk.ai">IA &amp; automação</h4><p><span class="nw" data-i18n="sk.agents">Agentes-LLM</span> n8n <span class="nw">WhatsApp-API</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section container" id="sobre">
+      <div class="section__head">
+        <h2 class="h2 reveal"><i>#</i><span data-i18n="about.title">sobre-mim</span></h2>
+        <span class="h2-line h2-line--mid"></span>
+      </div>
+      <div class="about">
+        <div class="about__text reveal">
+          <p data-i18n="about.hi">Olá, eu sou o Ítalo!</p>
+          <p data-i18n="about.p1">Sou engenheiro de software há mais de 6 anos e construo produtos do zero à produção. Passei por fintechs, automação de compliance, mercados de previsão, iGaming e microsserviços com IA.</p>
+          <p data-i18n="about.p2">Meu trabalho é transformar regra de negócio complexa em software resiliente, testável e fácil de manter. No dia a dia uso Clean Architecture, DDD e SOLID, com testes desde o início para entregar com segurança em ambientes de alto tráfego.</p>
+          <p data-i18n="about.p3">Além do código, trabalho com visão de produto: modelo dados com cuidado, elimino gargalos de performance e construo integrações críticas preparadas para carga real.</p>
+          <a class="btn btn--primary" href="https://linkedin.com/in/italojnp" target="_blank" rel="noopener"><span data-i18n="about.cta">Ver LinkedIn</span> <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h14M11 1l4 4-4 4"/></svg></a>
+        </div>
+
+        <div class="terminal reveal" aria-label="Terminal">
+          <div class="terminal__bar"><span></span><span></span><span></span><p>~/italo</p></div>
+          <div class="terminal__body js-terminal" aria-live="off"></div>
+        </div>
+      </div>
+
+      <h3 class="h3 reveal"><i>#</i><span data-i18n="facts.title">como-eu-trabalho</span></h3>
+      <ul class="facts">
+        <li class="reveal" data-i18n="f1">Modelo os dados antes de escrever a primeira rota</li>
+        <li class="reveal" data-i18n="f2">Teste faz parte da entrega</li>
+        <li class="reveal" data-i18n="f3">Meço o gargalo antes de otimizar</li>
+        <li class="reveal" data-i18n="f4">Integração crítica nasce pronta para carga real</li>
+        <li class="reveal" data-i18n="f5">Código documentado, sem precisar reescrever em seis meses</li>
+      </ul>
+    </section>
+
+    <!-- CONTATOS -->
+    <section class="section container" id="contatos">
+      <div class="section__head">
+        <h2 class="h2 reveal"><i>#</i><span data-i18n="contacts.title">contatos</span></h2>
+        <span class="h2-line h2-line--short"></span>
+      </div>
+      <span class="dots dots--side dots--left" aria-hidden="true"></span>
+      <div class="contacts">
+        <p class="contacts__text reveal" data-i18n="contacts.text">Estou aberto a vagas de engenharia backend e full-stack, presenciais ou remotas. Se você tem uma vaga ou um desafio técnico em mente, me chame.</p>
+        <div class="contacts__box reveal">
+          <h4 data-i18n="contacts.box">Fale comigo aqui</h4>
+          <a href="https://linkedin.com/in/italojnp" target="_blank" rel="noopener"><svg><use href="#i-linkedin"/></svg>in/italojnp</a>
+          <a href="https://github.com/italojosedev" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>@italojosedev</a>
+          <a class="js-email-link js-email-text" href="#" hidden><svg><use href="#i-mail"/></svg><span></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p class="footer__brand"><svg class="logo__mark" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-logo"/></svg><b>Ítalo José</b><span class="js-email-text-plain"></span></p>
+        <p data-i18n="footer.role">Engenheiro de software backend e full-stack</p>
+      </div>
+      <div class="footer__media">
+        <h4 data-i18n="footer.media">Redes</h4>
+        <a href="https://github.com/italojosedev" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+        <a href="https://linkedin.com/in/italojnp" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+      </div>
+    </div>
+    <p class="footer__copy">© <span class="js-year">2026</span>. <span data-i18n="footer.made">Feito por Ítalo José</span></p>
+  </footer>
+
+  <!-- Sprites -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 16 16"><path fill="currentColor" d="M0 0h10v4H4v6H0zM6 6h10v10H6zm3 3v4h4V9z"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 8.4 22.9c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M2 4h20v16H2zm2 2v.5l8 5 8-5V6zm16 2.8-8 5-8-5V18h16z"/></symbol>
+      <symbol id="i-quote" viewBox="0 0 26 21"><path fill="currentColor" d="M0 21V13Q0 6 6 0l3 2Q5 6 5 11h5v10zm16 0V13q0-7 6-13l3 2q-4 4-4 9h5v10z"/></symbol>
+      <symbol id="dots-5x3" viewBox="0 0 84 36"><g fill="currentColor"><circle cx="2" cy="2" r="2"/><circle cx="22" cy="2" r="2"/><circle cx="42" cy="2" r="2"/><circle cx="62" cy="2" r="2"/><circle cx="82" cy="2" r="2"/><circle cx="2" cy="18" r="2"/><circle cx="22" cy="18" r="2"/><circle cx="42" cy="18" r="2"/><circle cx="62" cy="18" r="2"/><circle cx="82" cy="18" r="2"/><circle cx="2" cy="34" r="2"/><circle cx="22" cy="34" r="2"/><circle cx="42" cy="34" r="2"/><circle cx="62" cy="34" r="2"/><circle cx="82" cy="34" r="2"/></g></symbol>
+      <symbol id="dots-5x5" viewBox="0 0 64 64" width="64" height="64"><g fill="currentColor"><circle cx="2" cy="2" r="2"/><circle cx="17" cy="2" r="2"/><circle cx="32" cy="2" r="2"/><circle cx="47" cy="2" r="2"/><circle cx="62" cy="2" r="2"/><circle cx="2" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="32" cy="17" r="2"/><circle cx="47" cy="17" r="2"/><circle cx="62" cy="17" r="2"/><circle cx="2" cy="32" r="2"/><circle cx="17" cy="32" r="2"/><circle cx="32" cy="32" r="2"/><circle cx="47" cy="32" r="2"/><circle cx="62" cy="32" r="2"/><circle cx="2" cy="47" r="2"/><circle cx="17" cy="47" r="2"/><circle cx="32" cy="47" r="2"/><circle cx="47" cy="47" r="2"/><circle cx="62" cy="47" r="2"/><circle cx="2" cy="62" r="2"/><circle cx="17" cy="62" r="2"/><circle cx="32" cy="62" r="2"/><circle cx="47" cy="62" r="2"/><circle cx="62" cy="62" r="2"/></g></symbol>
+    </defs>
+  </svg>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
