@@ -17,7 +17,7 @@ const EN = {
   'hero.lead': 'I design and scale serverless architectures, data pipelines and high-concurrency systems with Python, Node.js, TypeScript and AWS.',
   'hero.cta': "Let's talk!!",
   'hero.cta2': 'See projects',
-  'hero.status': 'Currently building <b>Gamelo</b>',
+  'hero.status': 'Currently building <a href="https://gamelo.com.br" target="_blank" rel="noopener"><b>Gamelo</b></a>',
   'quote.text': 'Make it work, make it right, make it fast.',
   'projects.title': 'projects',
   'projects.all': 'View GitHub',
@@ -26,6 +26,7 @@ const EN = {
   'p.sdk': 'Open-source SDK and CLI for building live games: deduplicated comments and gifts, TikTok combos resolved, round and timer control built in.',
   'p.slotkit': 'A system for building slot games compatible with Stake Engine, from payout math to game configuration.',
   'p.building': 'In progress',
+  'p.site': 'Visit site',
   'cases.title': 'where-i-have-worked',
   'c1.t': 'Mystery Box in iGaming',
   'c1.d': 'Loot box and rewards modules with probability algorithms, built for data integrity and performance.',
@@ -113,6 +114,7 @@ function applyLang(l, { animate = false } = {}) {
     el.innerHTML = v;
     if (el.classList.contains('js-type')) typeTitle(el, animate);
   });
+  splitQuote();
   $('.lang__current').textContent = l.toUpperCase();
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.lang === l)));
   document.title = l === 'en'
@@ -304,9 +306,174 @@ if (CONFIG.email) {
 }
 $$('.js-year').forEach((s) => { s.textContent = new Date().getFullYear(); });
 
+
+/* =========================================================
+   Citação: quadro desenhado à mão guiado pela rolagem
+   ========================================================= */
+const NS = 'http://www.w3.org/2000/svg';
+const qs = $('#qs');
+const qBoard = $('#q-board');
+const qText = $('#q-text');
+const qFrame = $('#q-frame');
+const qAuthor = $('#q-author');
+const QUOTE_KEYS = ['funcionar,', 'certo,', 'rápido.', 'work,', 'right,', 'fast.'];
+// janelas de revelação das palavras de cada trecho
+const WORD_WIN = [[0.10, 0.20], [0.38, 0.46], [0.64, 0.72]];
+let qWords = [];
+
+function splitQuote() {
+  if (!qText) return;
+  const txt = qText.textContent.trim();
+  qText.setAttribute('aria-label', txt);
+  let seg = 0;
+  qWords = txt.split(/\s+/).map((w) => {
+    const key = QUOTE_KEYS.includes(w);
+    const item = { w, key, seg };
+    if (key) seg += 1;
+    return item;
+  });
+  qText.innerHTML = qWords.map((o) => `<span class="w${o.key ? ' k' : ''}" aria-hidden="true">${o.w}</span>`).join(' ');
+  qWords.forEach((o, i) => { o.el = qText.children[i]; });
+  // posição de cada palavra dentro do seu trecho
+  [0, 1, 2].forEach((sg) => {
+    const list = qWords.filter((o) => o.seg === Math.min(sg, 2));
+    list.forEach((o, i) => { o.t = (i + 1) / list.length; });
+  });
+  qWords.forEach((o) => { if (o.seg > 2) { o.seg = 2; o.t = 1; } });
+  if (typeof renderQuote === 'function' && qStrokes.length) renderQuote(qCur);
+}
+
+// traço "à mão" com semente fixa (sempre o mesmo desenho)
+let qSeed = 11;
+const qRnd = () => { qSeed = (qSeed * 9301 + 49297) % 233280; return qSeed / 233280 - 0.5; };
+const roughLine = (x1, y1, x2, y2, j = 2) => {
+  const mx = (x1 + x2) / 2 + qRnd() * j * 2; const my = (y1 + y2) / 2 + qRnd() * j * 2;
+  return `M${(x1 + qRnd() * j).toFixed(1)} ${(y1 + qRnd() * j).toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${(x2 + qRnd() * j).toFixed(1)} ${(y2 + qRnd() * j).toFixed(1)}`;
+};
+const roughRect = (x, y, w, h) => [
+  roughLine(x - 4, y, x + w + 4, y), roughLine(x + w, y - 4, x + w, y + h + 4),
+  roughLine(x + w + 4, y + h, x - 4, y + h), roughLine(x, y + h + 4, x, y - 4),
+];
+const arrow = (x1, x2, y) => `${roughLine(x1, y, x2, y, 1.2)} M${x2 - 8} ${y - 7} L${x2 + 1} ${y} L${x2 - 8} ${y + 7}`;
+
+const qStrokes = [];
+let qPen;
+function qAdd(d, cls, a, b) {
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', d); p.setAttribute('class', `ln ${cls}`);
+  qBoard.insertBefore(p, qPen);
+  const L = p.getTotalLength();
+  p.style.strokeDasharray = `${L} ${L}`; p.style.strokeDashoffset = L;
+  qStrokes.push({ el: p, L, a, b });
+}
+// distribui vários traços dentro de uma janela [a, b]
+function qGroup(ds, cls, a, b) {
+  const step = (b - a) / ds.length;
+  ds.forEach((d, i) => qAdd(d, cls, a + step * i, a + step * (i + 1)));
+}
+function qWrite(txt, x, y, a, b) {
+  const t = document.createElementNS(NS, 'text');
+  t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('class', 'hand');
+  t.textContent = txt;
+  const cp = document.createElementNS(NS, 'clipPath'); cp.id = 'q-clip';
+  const r = document.createElementNS(NS, 'rect'); r.setAttribute('height', 60); r.setAttribute('width', 0);
+  cp.appendChild(r);
+  qBoard.insertBefore(cp, qPen); qBoard.insertBefore(t, qPen);
+  t.setAttribute('clip-path', 'url(#q-clip)');
+  qStrokes.push({ text: t, rect: r, x, y, a, b });
+}
+
+function buildBoard() {
+  if (!qBoard) return;
+  qPen = document.createElementNS(NS, 'g');
+  qPen.setAttribute('class', 'pen');
+  qPen.innerHTML = '<g transform="scale(.72) rotate(35)"><rect x="-5" y="-58" width="10" height="44" rx="2" fill="#3A3F48" stroke="#ABB2BF" stroke-width="1.2"/><rect x="-5" y="-64" width="10" height="9" rx="2" fill="#00FFC3"/><path d="M-5 -14 L5 -14 L2 -3 L-2 -3 Z" fill="#ABB2BF"/><path d="M-2 -3 L2 -3 L0 0 Z" fill="#00FFC3"/></g>';
+  qPen.style.opacity = 0;
+  qBoard.appendChild(qPen);
+  // 1. faça funcionar: duas caixas, ligação torta, ✓
+  qGroup(roughRect(30, 38, 54, 42), '', 0.12, 0.17);
+  qGroup(roughRect(166, 38, 54, 42), '', 0.17, 0.22);
+  qAdd('M84 59 C96 26 104 92 114 59 S128 26 138 82 S154 44 166 59', '', 0.22, 0.31);
+  qAdd('M174 108 L186 122 L210 94', 'g', 0.31, 0.36);
+  // 2. faça certo: seta, caixas com ligação reta, ✓✓✓
+  qAdd(arrow(236, 262, 59), 'dim', 0.40, 0.43);
+  qGroup(roughRect(276, 38, 54, 42), '', 0.43, 0.47);
+  qGroup(roughRect(404, 38, 54, 42), '', 0.47, 0.51);
+  qAdd('M330 59 L404 59', 'g', 0.51, 0.55);
+  qGroup(['M320 110 L326 117 L338 103', 'M354 110 L360 117 L372 103', 'M388 110 L394 117 L406 103'], 'g', 0.55, 0.62);
+  // 3. faça rápido: seta, linhas de velocidade, cronômetro, 1200ms → 80ms
+  qAdd(arrow(478, 504, 59), 'dim', 0.66, 0.69);
+  qAdd('M614 62 m-34 0 a34 34 0 1 0 68 0 a34 34 0 1 0 -68 0', '', 0.69, 0.75);
+  qAdd('M608 20 L620 20 M614 20 L614 28', '', 0.75, 0.77);
+  qAdd('M614 62 L636 46', 'g', 0.77, 0.79);
+  qGroup(['M546 48 L566 48', 'M540 62 L562 62', 'M548 76 L568 76'], 'dim', 0.79, 0.82);
+  qWrite('1200ms → 80ms', 536, 136, 0.82, 0.88);
+}
+
+const qClamp = (v) => Math.max(0, Math.min(1, v));
+function renderQuote(p) {
+  if (!qFrame) return;
+  // moldura e aspas
+  const f = qClamp(p / 0.1);
+  qFrame.style.setProperty('--ea', qClamp(f * 4));
+  qFrame.style.setProperty('--eb', qClamp(f * 4 - 1));
+  qFrame.style.setProperty('--ec', qClamp(f * 4 - 2));
+  qFrame.style.setProperty('--ed', qClamp(f * 4 - 3));
+  qFrame.style.setProperty('--em', p > 0.04 ? 1 : 0);
+  // palavras
+  qWords.forEach((o) => {
+    const [a, b] = WORD_WIN[o.seg];
+    o.el.classList.toggle('on', p >= a + (b - a) * o.t - 0.001 && p > 0);
+    o.el.classList.toggle('done', o.key && p >= 0.95);
+  });
+  // desenhos
+  let penPt = null;
+  qStrokes.forEach((s) => {
+    const k = qClamp((p - s.a) / (s.b - s.a));
+    if (s.el) {
+      s.el.style.strokeDashoffset = s.L * (1 - k);
+      if (k > 0 && k < 1) { const pt = s.el.getPointAtLength(s.L * k); penPt = [pt.x, pt.y]; }
+    } else {
+      const bb = s.text.getBBox();
+      s.rect.setAttribute('x', bb.x - 2); s.rect.setAttribute('y', bb.y - 8);
+      s.rect.setAttribute('width', (bb.width + 6) * k);
+      if (k > 0 && k < 1) penPt = [bb.x + (bb.width + 6) * k, s.y - bb.height * 0.35 + Math.sin(k * 30) * bb.height * 0.2];
+    }
+  });
+  if (penPt) qPen.setAttribute('transform', `translate(${penPt[0].toFixed(1)} ${penPt[1].toFixed(1)})`);
+  qPen.style.opacity = (p > 0.12 && p < 0.89) ? 1 : 0;
+  qAuthor.classList.toggle('on', p >= 0.9);
+}
+
+let qTarget = 0; let qCur = 0; let qRaf = 0;
+function quoteProgress() {
+  if (reduceMotion) return 1;
+  const r = qs.getBoundingClientRect();
+  const pinH = innerHeight - 72;
+  const start = pinH * 0.35; // começa um pouco antes de fixar
+  return qClamp((72 + start - r.top) / (qs.offsetHeight - pinH + start));
+}
+function quoteLoop() {
+  qCur += (qTarget - qCur) * 0.14;
+  if (Math.abs(qTarget - qCur) < 0.0008) qCur = qTarget;
+  renderQuote(qCur);
+  qRaf = qCur !== qTarget ? requestAnimationFrame(quoteLoop) : 0;
+}
+function onQuoteScroll() {
+  qTarget = quoteProgress();
+  if (!qRaf) qRaf = requestAnimationFrame(quoteLoop);
+}
+if (qs) {
+  buildBoard();
+  addEventListener('scroll', onQuoteScroll, { passive: true });
+  addEventListener('resize', onQuoteScroll);
+  document.fonts?.ready.then(() => renderQuote(qCur));
+}
+
 /* ---------- start ---------- */
 applyLang(lang, { animate: true });
 onScroll();
+if (qs) { qTarget = qCur = quoteProgress(); renderQuote(qCur); }
 requestAnimationFrame(() => {
   document.body.classList.remove('is-loading');
   document.body.classList.add('is-ready');

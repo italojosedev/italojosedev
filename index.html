@@ -120,21 +120,27 @@
             <use href="#dots-5x3" width="84" height="36"/>
           </g>
         </svg>
-        <p class="status reveal-load"><span class="status__dot"></span><span data-i18n-html="hero.status">Atualmente construindo a <b>Gamelo</b></span></p>
+        <p class="status reveal-load"><span class="status__dot"></span><span data-i18n-html="hero.status">Atualmente construindo a <a href="https://gamelo.com.br" target="_blank" rel="noopener"><b>Gamelo</b></a></span></p>
       </div>
     </section>
 
-    <!-- CITAÇÃO -->
-    <section class="quote container reveal">
-      <figure class="quote__box">
-        <blockquote>
-          <svg class="quote__mark quote__mark--open" viewBox="0 0 26 21" aria-hidden="true"><use href="#i-quote"/></svg>
-          <p data-i18n="quote.text">Primeiro faça funcionar, depois faça certo, depois faça rápido.</p>
-          <svg class="quote__mark quote__mark--close" viewBox="0 0 26 21" aria-hidden="true"><use href="#i-quote"/></svg>
-        </blockquote>
-        <figcaption>- Kent Beck</figcaption>
-      </figure>
-      <span class="deco-square deco-square--quote" aria-hidden="true"></span>
+    <!-- CITAÇÃO: quadro desenhado à mão, guiado pela rolagem -->
+    <section class="quote container" id="citacao">
+      <div class="qs" id="qs">
+        <div class="qs__pin">
+          <figure class="quote__box">
+            <div class="q-frame" id="q-frame">
+              <span class="q-edge q-edge--t"></span><span class="q-edge q-edge--r"></span><span class="q-edge q-edge--b"></span><span class="q-edge q-edge--l"></span>
+              <svg class="quote__mark quote__mark--open" viewBox="0 0 26 21" aria-hidden="true"><use href="#i-quote"/></svg>
+              <svg class="q-board" id="q-board" viewBox="0 0 680 160" aria-hidden="true"></svg>
+              <blockquote><p class="q-text" id="q-text" data-i18n="quote.text">Primeiro faça funcionar, depois faça certo, depois faça rápido.</p></blockquote>
+              <svg class="quote__mark quote__mark--close" viewBox="0 0 26 21" aria-hidden="true"><use href="#i-quote"/></svg>
+            </div>
+            <figcaption class="q-author" id="q-author">- Kent Beck</figcaption>
+          </figure>
+          <span class="deco-square deco-square--quote" aria-hidden="true"></span>
+        </div>
+      </div>
     </section>
 
     <!-- PROJETOS -->
@@ -173,7 +179,7 @@
           <div class="card__body">
             <h3>Gamelo</h3>
             <p data-i18n="p.gamelo">Plataforma de jogos interativos para lives: o público joga pelo chat e pelos presentes no TikTok, Twitch, YouTube e Kick.</p>
-            <div class="card__actions"><span class="pill" data-i18n="p.building">Em construção</span></div>
+            <div class="card__actions"><a class="btn btn--primary btn--sm" href="https://gamelo.com.br" target="_blank" rel="noopener"><span data-i18n="p.site">Ver site</span> <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M5 1L1 5l4 4M11 1l4 4-4 4M1 5h14"/></svg></a></div>
           </div>
         </article>
 

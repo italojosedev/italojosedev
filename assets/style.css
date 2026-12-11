@@ -2,6 +2,7 @@
    Ítalo José | site pessoal
    Tokens visuais herdados do design no Doop
    ========================================================= */
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/caveat-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Fira Code"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/fira-code-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Fira Code"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/fira-code-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Fira Code"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/fira-code-latin-600-normal.woff2") format("woff2"); }
@@ -155,6 +156,8 @@ i { font-style: normal; color: var(--primary); }
 .status { margin-top: 8px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--gray); width: min(402px, 100%); font-weight: 500; }
 .status__dot { width: 16px; height: 16px; background: var(--primary); flex: none; animation: pulse 2s ease-in-out infinite; }
 .status b { color: var(--white); }
+.status a { text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 4px; transition: color .2s; }
+.status a:hover b { color: var(--primary); }
 @keyframes pulse { 50% { transform: scale(.7); opacity: .6; } }
 
 /* entradas no carregamento */
@@ -163,16 +166,40 @@ body.is-ready .reveal-load { opacity: 1; transform: none; }
 body.is-ready .hero__actions { transition-delay: .15s; }
 body.is-ready .status { transition-delay: 2.2s; }
 
-/* ---------- citação ---------- */
-.quote { display: flex; justify-content: center; padding-block: 48px 80px; }
-.quote__box { margin: 0; position: relative; max-width: 712px; }
-.quote blockquote { margin: 0; position: relative; border: 1px solid var(--gray); padding: 32px; color: var(--white); font-size: clamp(18px, 2.2vw, 24px); font-weight: 500; }
-.quote__mark { position: absolute; width: 26px; height: 21px; color: var(--gray); background: var(--bg); padding-inline: 6px; box-sizing: content-box; }
+/* ---------- citação (quadro + rolagem) ---------- */
+.quote { padding-block: 0 24px; }
+.qs { position: relative; height: 210vh; }
+.qs__pin { position: sticky; top: 72px; height: calc(100vh - 72px); display: flex; align-items: center; justify-content: center; }
+.quote__box { margin: 0; position: relative; width: min(712px, 100%); }
+.q-frame { position: relative; padding: 30px 28px 30px; }
+.q-edge { position: absolute; background: var(--gray); }
+.q-edge--t { left: 0; top: 0; height: 1px; width: 100%; transform-origin: left; transform: scaleX(var(--ea, 0)); }
+.q-edge--r { right: 0; top: 0; width: 1px; height: 100%; transform-origin: top; transform: scaleY(var(--eb, 0)); }
+.q-edge--b { right: 0; bottom: 0; height: 1px; width: 100%; transform-origin: right; transform: scaleX(var(--ec, 0)); }
+.q-edge--l { left: 0; bottom: 0; width: 1px; height: 100%; transform-origin: bottom; transform: scaleY(var(--ed, 0)); }
+.quote__mark { position: absolute; width: 26px; height: 21px; color: var(--gray); background: var(--bg); padding-inline: 6px; box-sizing: content-box; transform: scale(var(--em, 0)); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
 .quote__mark--open { top: -11px; left: 11px; }
 .quote__mark--close { bottom: -11px; right: 11px; }
-.quote figcaption { margin-left: auto; width: max-content; border: 1px solid var(--gray); border-top: 0; padding: 16px; color: var(--white); font-size: clamp(18px, 2.2vw, 24px); }
+.q-board { width: 100%; display: block; overflow: visible; margin-bottom: 18px; }
+.q-board .ln { fill: none; stroke: #E6E9EF; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.q-board .ln.g { stroke: var(--primary); }
+.q-board .ln.dim { stroke: var(--gray); stroke-width: 2; }
+.q-board .hand { font: 700 26px "Caveat", cursive; fill: var(--primary); }
+.q-board .pen { transition: opacity .3s; }
+.quote blockquote { margin: 0; }
+.q-text { color: var(--white); font-size: clamp(18px, 2.2vw, 24px); font-weight: 500; line-height: 1.6; }
+.q-text .w { display: inline-block; opacity: .1; transform: translateY(10px); filter: blur(3px); transition: opacity .35s, transform .35s, filter .35s, color .35s; }
+.q-text .w.on { opacity: 1; transform: none; filter: none; }
+.q-text .w.k.on { color: var(--primary); }
+.q-text .w.k.done { color: var(--white); }
+.q-author { margin-left: auto; width: max-content; border: 1px solid var(--gray); border-top: 0; padding: 16px; color: var(--white); font-size: clamp(18px, 2.2vw, 24px); opacity: 0; transform: translateY(-14px); transition: opacity .5s, transform .5s; }
+.q-author.on { opacity: 1; transform: none; }
 .deco-square { position: absolute; width: 91px; height: 91px; border: 1px solid var(--gray); }
-.deco-square--quote { right: -140px; top: 60px; }
+.deco-square--quote { right: -60px; top: 18%; }
+@media (prefers-reduced-motion: reduce) {
+  .qs { height: auto; }
+  .qs__pin { position: static; height: auto; padding-block: 48px; }
+}
 
 /* ---------- seções ---------- */
 .section { padding-block: 56px; }
@@ -322,7 +349,10 @@ body.is-ready .status { transition-delay: 2.2s; }
   .cards, .cases { grid-template-columns: 1fr; }
   .section__head { flex-wrap: wrap; }
   .link-more { margin-left: 0; }
-  .quote blockquote { padding: 24px 20px; }
+  .q-frame { padding: 24px 16px; }
+  .q-board .ln { stroke-width: 3.6; }
+  .q-board .ln.dim { stroke-width: 3; }
+  .q-board .hand { font-size: 30px; }
   .h2 { font-size: 28px; }
   .footer__inner { flex-direction: column; }
   .footer__media { justify-content: flex-start; }
