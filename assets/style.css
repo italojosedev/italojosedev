@@ -67,6 +67,9 @@ i { font-style: normal; color: var(--primary); }
 .logo__mark { width: auto; height: 32px; transition: transform .5s var(--ease), filter .5s; }
 .logo:hover .logo__mark { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(0, 255, 195, .45)); }
 .footer__brand .logo__mark { height: 24px; }
+/* alinha o centro do nome com a ponta do '>' da logo */
+.logo span { position: relative; top: 2px; }
+.footer__brand b { position: relative; top: 1.5px; }
 .nav { display: flex; align-items: center; gap: 32px; }
 .nav__link { position: relative; font-size: 16px; transition: color .2s; }
 .nav__link:hover, .nav__link.is-active { color: var(--white); }
